@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>College Registration Form</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --accent:#2563eb; --accent-2:#0ea5a4;
+      --text:#0f172a;
+    }
+    body{
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background:linear-gradient(180deg, var(--bg), #eef2ff);
+      color:var(--text);
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .container{
+      width:100%;
+      max-width:900px;
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(10,20,50,0.08);
+      padding:22px;
+    }
+    h1{ margin:0 0 10px; font-size:1.25rem; }
+    p.lead{ margin:0 0 18px; color:#334155; font-size:0.95rem; }
+    form.grid{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:14px;
+    }
+    label{ display:block; font-size:0.85rem; margin-bottom:6px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+      font-size:0.95rem;
+      background:#fff;
+      box-sizing:border-box;
+    }
+    textarea{ min-height:96px; resize:vertical; }
+    .full { grid-column: 1 / -1; }
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      margin-top:8px;
+    }
+    button{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(37,99,235,0.12);
+    }
+    .photo-preview{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .photo-preview img{
+      width:84px;
+      height:84px;
+      object-fit:cover;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+    }
+    .note{ font-size:0.85rem; color:#475569; }
+    @media (max-width:760px){
+      form.grid{ grid-template-columns: 1fr; }
+      .actions{ justify-content:stretch; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <h1>College Registration Form</h1>
+    <p class="lead">Fill in student details below. Required fields are marked with *</p>
+
+    <form id="collegeForm" class="grid" onsubmit="return handleSubmit(event)" autocomplete="off">
+      <div>
+        <label for="fullName">Full name *</label>
+        <input id="fullName" name="fullName" type="text" placeholder="e.g., monu kumar" required />
+      </div>
+
+      <div>
+        <label for="enroll">Enrollment / Roll no. *</label>
+        <input id="enroll" name="enroll" type="text" placeholder="e.g., RGPV2023CS001" required />
+      </div>
+
+      <div>
+        <label for="college">College name *</label>
+        <input id="college" name="college" type="text" placeholder="e.g., ABC College of Engineering" required />
+      </div>
+
+      <div>
+        <label for="degree">Degree / Program *</label>
+        <select id="degree" name="degree" required>
+          <option value="">Choose degree</option>
+          <option>B.Tech / BE</option>
+          <option>M.Tech / ME</option>
+          <option>B.Sc</option>
+          <option>MBA</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="year">Pass-out year *</label>
+        <input id="year" name="year" type="number" min="1950" max="2100" placeholder="e.g., 2024" required />
+      </div>
+
+      <div>
+        <label for="branch">Branch / Specialization</label>
+        <input id="branch" name="branch" type="text" placeholder="e.g., Computer Science" />
+      </div>
+
+      <div>
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" placeholder="your@domain.com" required />
+      </div>
+
+      <div>
+        <label for="phone">Mobile / Phone *</label>
+        <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" placeholder="10 digits" required />
+      </div>
+
+      <div class="full">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" placeholder="House no, street, city, state, pincode"></textarea>
+      </div>
+
+      <div>
+        <label for="skills">Technical skills / Interests</label>
+        <input id="skills" name="skills" type="text" placeholder="e.g., Python, SQL, Excel" />
+      </div>
+
+      <div>
+        <label for="project">Notable project / internship</label>
+        <input id="project" name="project" type="text" placeholder="Short description" />
+      </div>
+
+      <div>
+        <label for="photo">Upload photo (optional)</label>
+        <input id="photo" name="photo" type="file" accept="image/*" onchange="previewPhoto()" />
+        <div class="photo-preview" id="previewWrap" aria-hidden="true" style="margin-top:8px; display:none;">
+          <img id="photoPreview" alt="Photo preview" />
+          <div>
+            <div class="note">Selected photo preview</div>
+            <div class="note" style="font-size:0.8rem; color:#64748b;">Max 2MB recommended</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="notes">Additional notes</label>
+        <textarea id="notes" name="notes" placeholder="Any other info"></textarea>
+      </div>
+
+      <!-- Example UPI payment: only visible if you want to accept fees -->
+      <div class="full" style="margin-top:6px;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div>
+            <label>Pay registration fee (optional)</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <!-- Replace 'pa' and other params with real values -->
+              <a id="upiLink" href="upi://pay?pa=merchant@bank&pn=College+Fees&am=100.00&cu=INR" >
+                <button type="button" class="secondary" onclick="openUPI()">Pay ₹100 via UPI</button>
+              </a>
+              <div class="note">Opens UPI app on mobile. Replace UPI params before production.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="full actions">
+        <button type="reset" class="secondary">Reset</button>
+        <button type="submit">Submit registration</button>
+      </div>
+    </form>
+
+    <div id="result" style="margin-top:14px; color:#0f5132; display:none;"></div>
+  </div>
+
+  <script>
+    function previewPhoto(){
+      const inp = document.getElementById('photo');
+      const wrap = document.getElementById('previewWrap');
+      const img = document.getElementById('photoPreview');
+      const file = inp.files && inp.files[0];
+      if (!file) { wrap.style.display = 'none'; return; }
+      const reader = new FileReader();
+      reader.onload = e => {
+        img.src = e.target.result;
+        wrap.style.display = 'flex';
+        img.alt = 'Uploaded photo';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openUPI(){
+      // The link itself handles opening; this function prevents double navigation on desktops.
+      const href = document.getElementById('upiLink').href;
+      // On desktop the upi:// scheme may do nothing — offer fallback.
+      setTimeout(()=>{
+        if (!navigator.userAgent.match(/Android|iPhone|iPad|iPod/i)) {
+          alert('UPI links usually open on mobile devices. On desktop, copy this payment link and open it on your phone:\n\n' + href);
+        }
+      }, 600);
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = document.getElementById('collegeForm');
+
+      // basic client-side validation (HTML5 does most)
+      if (!form.checkValidity()){
+        form.reportValidity();
+        return false;
+      }
+
+      // gather data
+      const data = new FormData(form);
+      const payload = {};
+      for (const [k,v] of data.entries()){
+        // for file input we'll keep filename only (example)
+        if (v instanceof File && v.size) {
+          payload[k] = { name: v.name, size: v.size, type: v.type };
+        } else {
+          payload[k] = v;
+        }
+      }
+
+      // In production, send 'data' to your server via fetch to a real endpoint.
+      // Example (commented):
+      /*
+      fetch('/submit-registration', {
+        method: 'POST',
+        body: data
+      }).then(r=>r.json()).then(res=>{
+        // handle server response
+      });
+      */
+
+      // For demo, show collected JSON:
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = '<strong>Form submitted (demo):</strong><pre style="white-space:pre-wrap;">' +
+                         JSON.stringify(payload, null, 2) + '</pre>';
+      // reset form if you want: form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
